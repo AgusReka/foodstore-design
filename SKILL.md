@@ -1,5 +1,5 @@
 ---
-name: mesa-design
+name: foodstore-design
 description: Use this skill to generate well-branded interfaces and assets for Mesa — a premium, mobile-first food e-commerce experience that blends Apple-style restraint with warm, appetizing food-delivery aesthetics — either for production or throwaway prototypes/mocks/etc. Contains essential design guidelines, colors, type, fonts, assets, and UI kit components for prototyping.
 user-invocable: true
 ---
