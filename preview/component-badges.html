@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--bg); font-family: var(--ff-body); color: var(--ink-1); -webkit-font-smoothing: antialiased; }
+  .row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .col { display:flex; flex-direction:column; gap:8px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .hairline { height:1px; background: var(--line); }
+</style><style>
+.bdg { display:inline-flex; align-items:center; gap:6px; height:26px; padding:0 12px; border-radius:999px; font-size:12px; font-weight:600; letter-spacing:-0.005em; }
+.bdg-default { background: rgba(20,16,12,0.07); color: var(--ink-1); }
+.bdg-brand { background: var(--brand); color: white; }
+.bdg-soft { background: var(--brand-soft); color: var(--brand-ink); }
+.bdg-yellow { background: rgba(255,201,58,0.22); color: #7A5500; }
+.bdg-red { background: rgba(230,57,70,0.12); color: #A21321; }
+.bdg-leaf { background: rgba(94,138,58,0.14); color: #3D5E22; }
+.bdg-dark { background: var(--ink-1); color: white; }
+.dot { width:6px; height:6px; border-radius:999px; background: currentColor; }
+</style></head><body>
+<div class="row" style="gap:10px;">
+  <span class="bdg bdg-default">Default</span>
+  <span class="bdg bdg-brand"><span class="dot" style="background:white;"></span>En camino</span>
+  <span class="bdg bdg-soft">Nuevo</span>
+  <span class="bdg bdg-yellow">Bestseller</span>
+  <span class="bdg bdg-red">Picante</span>
+  <span class="bdg bdg-leaf">Vegano</span>
+  <span class="bdg bdg-dark">Premium</span>
+</div>
+</body></html>

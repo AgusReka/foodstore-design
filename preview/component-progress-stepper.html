@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--bg); font-family: var(--ff-body); color: var(--ink-1); -webkit-font-smoothing: antialiased; }
+  .row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .col { display:flex; flex-direction:column; gap:8px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .hairline { height:1px; background: var(--line); }
+</style><style>
+.step { display:flex; flex-direction:column; align-items:center; gap:6px; }
+.step .ball { width:26px; height:26px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; }
+.step.done .ball { background: var(--brand); color:white; }
+.step.live .ball { background: var(--brand); color:white; box-shadow: 0 0 0 6px rgba(255,122,0,0.2); }
+.step.pend .ball { background: rgba(255,255,255,0.8); color: var(--ink-3); border:1px solid var(--line); }
+.step .lbl { font-size:11px; color: var(--ink-3); }
+.step.done .lbl, .step.live .lbl { color: var(--ink-1); }
+.step.live .lbl { font-weight:600; }
+.bar-line { flex:1; height:2px; margin: 0 6px 16px; }
+</style></head><body>
+<div style="background: linear-gradient(135deg, #FFF6E9 0%, #FFE6CC 100%); padding:22px 18px; border-radius:18px;">
+  <div style="display:flex; align-items:center;">
+    <div class="step done"><span class="ball"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span><span class="lbl">Confirmado</span></div>
+    <div class="bar-line" style="background: var(--brand);"></div>
+    <div class="step done"><span class="ball"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span><span class="lbl">Cocinando</span></div>
+    <div class="bar-line" style="background: var(--brand);"></div>
+    <div class="step live"><span class="ball"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span class="lbl">En camino</span></div>
+    <div class="bar-line" style="background: rgba(255,255,255,0.6);"></div>
+    <div class="step pend"><span class="ball"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 8h12l-1 12.5a2 2 0 0 1-2 1.5H9a2 2 0 0 1-2-1.5L6 8z"/></svg></span><span class="lbl">Entregado</span></div>
+  </div>
+</div>
+</body></html>

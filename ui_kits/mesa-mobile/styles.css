@@ -1,0 +1,198 @@
+/* Mesa mobile — reuses root tokens, adds mobile-specific patterns */
+@import url("../../colors_and_type.css");
+
+* { box-sizing: border-box; }
+.mesa-mobile-root {
+  font-family: var(--ff-body);
+  color: var(--ink-1);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+.mesa-mobile-root button { border: none; background: none; padding: 0; cursor: pointer; font-family: inherit; color: inherit; }
+.mesa-mobile-root a { color: inherit; text-decoration: none; }
+
+/* Hide scrollbars inside phone frames */
+.mesa-mobile-root *::-webkit-scrollbar { display: none; }
+.mesa-mobile-root * { scrollbar-width: none; }
+
+/* ─── Screen shell ─────────────────────────────────────────────
+   The screen fills the iOS device viewport (height: 100%).
+   It's a flex column. Top bar (if any) and bottom bar (if any) are
+   non-scrolling flex children; everything else lives inside the
+   .mm-scroll middle area. The floating tabbar is positioned
+   absolutely against .mm-screen, so it pins to the visible bottom.
+   ─────────────────────────────────────────────────────────────── */
+.mm-screen {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow: hidden;            /* keep tabbar/glass within the bezel */
+}
+.mm-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  z-index: 1;
+}
+/* The iOS status bar absolutely overlays the top ~50px of the device.
+   Screens that DON'T render a top bar still need to clear it. */
+.mm-scroll.has-status-pad { padding-top: 50px; }
+/* When a floating tabbar is present, leave runway for it at the
+   bottom of the scrollable content. */
+.mm-scroll.has-tabbar-pad { padding-bottom: 116px; }
+
+/* Sticky bottom action bar — sits BELOW the scroll area as a sibling.
+   No position:absolute, no scroll-end runaway. */
+.mm-bottombar {
+  flex-shrink: 0;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: 38px;        /* clears iOS home indicator */
+  background: rgba(250,248,244,0.94);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid var(--line);
+  position: relative;
+  z-index: 4;
+}
+
+/* Sticky top bar — flex child of .mm-screen, sits BEFORE .mm-scroll.
+   Includes status-bar runway by default. */
+.mm-topbar {
+  flex-shrink: 0;
+  padding-top: 50px;            /* clears iOS status bar */
+  background: rgba(250,248,244,0.92);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 3;
+}
+
+/* Ambient page lighting (mounted inside .mm-screen, behind content) */
+.mm-ambient {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(60% 38% at 80% 0%, rgba(255, 201, 58, 0.22), transparent 70%),
+    radial-gradient(60% 40% at 10% 18%, rgba(255, 122, 0, 0.12), transparent 70%),
+    radial-gradient(80% 50% at 50% 100%, rgba(255, 122, 0, 0.08), transparent 70%);
+}
+
+/* Food art (same vars as desktop) */
+.mm-fa { position: relative; overflow: hidden; border-radius: 18px; }
+.mm-fa::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(70% 60% at 50% 45%, var(--a1, #FFB266), transparent 65%),
+    radial-gradient(45% 45% at 65% 60%, var(--a2, #FF7A00), transparent 70%),
+    radial-gradient(30% 30% at 40% 35%, var(--a3, #FFD89E), transparent 80%),
+    linear-gradient(135deg, #FFF3E2, #FFE6CC);
+}
+.mm-fa::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(255,255,255,0.04) 6px 7px);
+  mix-blend-mode: overlay;
+}
+.mm-fa.citrus { --a1:#FFD24A; --a2:#E68A00; --a3:#FFE99A; }
+.mm-fa.berry  { --a1:#FF6B8A; --a2:#C8285B; --a3:#FFAAC2; }
+.mm-fa.green  { --a1:#B6E08A; --a2:#5E8A3A; --a3:#DCEEC5; }
+.mm-fa.cream  { --a1:#FFE3B0; --a2:#E8A547; --a3:#FFF1D6; }
+.mm-fa.choco  { --a1:#B17A57; --a2:#5A3520; --a3:#D8AE8C; }
+.mm-fa.tomato { --a1:#FF8A6B; --a2:#D8341E; --a3:#FFC1AE; }
+.mm-fa.matcha { --a1:#CFE08E; --a2:#7BA436; --a3:#E5F0BD; }
+.mm-fa.purple { --a1:#C9A6F0; --a2:#6B3FA8; --a3:#E5D1F7; }
+
+/* Glass */
+.mm-glass {
+  background: rgba(255, 253, 250, 0.74);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 6px 20px rgba(20, 16, 12, 0.06);
+}
+
+/* Buttons */
+.mm-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 52px; padding: 0 22px; border-radius: 999px;
+  font-weight: 600; font-size: 15px; letter-spacing: -0.005em;
+  transition: transform 180ms var(--ease-out), background 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+  white-space: nowrap;
+}
+.mm-btn-primary { background: var(--brand); color: white; box-shadow: var(--shadow-brand); }
+.mm-btn-primary:active { transform: scale(0.98); }
+.mm-btn-dark { background: var(--ink-1); color: white; }
+.mm-btn-ghost { background: rgba(20,16,12,0.05); color: var(--ink-1); }
+.mm-btn-sm { height: 40px; padding: 0 16px; font-size: 13px; }
+
+/* Card */
+.mm-card { background: var(--bg-elevated); border-radius: 22px; box-shadow: var(--shadow-sm); }
+
+/* Bottom tabbar — pins to the bottom of .mm-screen, not the scroll content */
+.mm-tabbar {
+  position: absolute; left: 12px; right: 12px; bottom: 30px;
+  height: 60px; border-radius: 999px;
+  display: flex; align-items: center; justify-content: space-around;
+  padding: 0 8px;
+  background: rgba(255,253,250,0.82);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: 0 18px 50px rgba(20,16,12,0.18), inset 0 1px 0 rgba(255,255,255,0.7);
+  z-index: 10;
+}
+.mm-tab {
+  width: 44px; height: 44px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--ink-3);
+  transition: all 180ms;
+}
+.mm-tab.on { background: var(--ink-1); color: white; }
+.mm-tab.brand { background: var(--brand); color: white; box-shadow: 0 8px 20px rgba(255,122,0,0.32); }
+
+/* Eyebrow */
+.mm-eyebrow {
+  font-family: var(--ff-mono); font-size: 10.5px; font-weight: 500;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--brand);
+}
+
+/* Section header */
+.mm-section-h {
+  display: flex; align-items: end; justify-content: space-between;
+  padding: 0 20px; margin-bottom: 14px;
+}
+.mm-section-h h2 {
+  font-family: var(--ff-display); font-weight: 600;
+  font-size: 24px; letter-spacing: -0.025em; margin: 6px 0 0;
+}
+
+/* Chip */
+.mm-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 30px; padding: 0 12px; border-radius: 999px;
+  background: var(--surface); color: var(--ink-2);
+  font-size: 12.5px; font-weight: 500;
+}
+
+/* Badge */
+.mm-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 22px; padding: 0 9px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 600;
+}
+
+/* num */
+.mm-num { font-variant-numeric: tabular-nums; }
+
+/* Stagger */
+@keyframes mm-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.mm-stagger > * { animation: mm-up 0.6s var(--ease-out) both; }
+.mm-stagger > *:nth-child(1) { animation-delay: 0.04s; }
+.mm-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.mm-stagger > *:nth-child(3) { animation-delay: 0.16s; }
+.mm-stagger > *:nth-child(4) { animation-delay: 0.22s; }
+.mm-stagger > *:nth-child(5) { animation-delay: 0.28s; }
+.mm-stagger > *:nth-child(6) { animation-delay: 0.34s; }

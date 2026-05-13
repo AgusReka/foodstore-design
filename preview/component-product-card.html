@@ -1,0 +1,96 @@
+<!doctype html>
+<html><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--bg); font-family: var(--ff-body); color: var(--ink-1); -webkit-font-smoothing: antialiased; }
+  .row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .col { display:flex; flex-direction:column; gap:8px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .hairline { height:1px; background: var(--line); }
+</style><style>
+
+.fa { position:relative; overflow:hidden; border-radius:18px; }
+.fa::before { content:""; position:absolute; inset:0; background: radial-gradient(70% 60% at 50% 45%, var(--a1,#FFB266), transparent 65%), radial-gradient(45% 45% at 65% 60%, var(--a2,#FF7A00), transparent 70%), radial-gradient(30% 30% at 40% 35%, var(--a3,#FFD89E), transparent 80%), linear-gradient(135deg, #FFF3E2, #FFE6CC); }
+.fa::after { content:""; position:absolute; inset:0; background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(255,255,255,0.04) 6px 7px); mix-blend-mode: overlay; }
+.fa.citrus { --a1:#FFD24A; --a2:#E68A00; --a3:#FFE99A; }
+.fa.berry { --a1:#FF6B8A; --a2:#C8285B; --a3:#FFAAC2; }
+.fa.green { --a1:#B6E08A; --a2:#5E8A3A; --a3:#DCEEC5; }
+.fa.cream { --a1:#FFE3B0; --a2:#E8A547; --a3:#FFF1D6; }
+.fa.choco { --a1:#B17A57; --a2:#5A3520; --a3:#D8AE8C; }
+.fa.tomato { --a1:#FF8A6B; --a2:#D8341E; --a3:#FFC1AE; }
+.fa.matcha { --a1:#CFE08E; --a2:#7BA436; --a3:#E5F0BD; }
+.fa.purple { --a1:#C9A6F0; --a2:#6B3FA8; --a3:#E5D1F7; }
+
+.pc { background: var(--bg-elevated); border-radius:24px; padding:14px; box-shadow: var(--shadow-sm); display:flex; flex-direction:column; }
+.bdg { display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 10px; border-radius:999px; font-size:11.5px; font-weight:600; background: var(--brand-soft); color: var(--brand-ink); }
+.heart { position:absolute; top:10px; right:10px; width:32px; height:32px; border-radius:999px; background: rgba(255,255,255,0.86); backdrop-filter: blur(10px); display:inline-flex; align-items:center; justify-content:center; color: var(--ink-2); }
+.plus { width:38px; height:38px; border-radius:999px; background: var(--brand); color:white; box-shadow: 0 8px 20px rgba(255,122,0,0.32); display:inline-flex; align-items:center; justify-content:center; }
+.price { font-variant-numeric: tabular-nums; font-weight:600; font-size:18px; letter-spacing:-0.02em; font-family: var(--ff-display); }
+.price span { font-size:13px; opacity:.6; margin-right:2px; }
+.star { color: var(--warm-yellow); display:inline-flex; align-items:center; gap:3px; }
+</style></head><body>
+<div class="row" style="gap:14px; align-items:stretch;">
+  <article class="pc" style="flex:1;">
+      <div style="position:relative; margin-bottom:14px;">
+        <div class="fa citrus" style="width:100%; aspect-ratio: 1.05/1; border-radius:14px;"></div>
+        <span class="bdg" style="position:absolute; top:10px; left:10px; ">Nuevo</span>
+        <div class="heart"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px; font-size:11.5px; color: var(--ink-3);">
+        <span>Cocina Mesa</span><span style="width:3px; height:3px; border-radius:999px; background: var(--ink-4);"></span>
+        <span class="num">18 min</span>
+      </div>
+      <h3 style="margin:0; font-size:15px; font-weight:600; letter-spacing:-0.01em; line-height:1.2;">Bowl Tiger Mango</h3>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:10px;">
+        <div>
+          <span class="price"><span>$</span>14.50</span>
+          <div style="font-size:11px; color: var(--ink-3); margin-top:2px;">
+            <span class="star"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.1 6.6.6-5 4.7 1.5 6.5L12 16.8 5.9 19.9l1.5-6.5-5-4.7 6.6-.6L12 2z"/></svg><span style="color: var(--ink-1); font-weight:600; font-size:11.5px;" class="num">4.9</span></span>
+          </div>
+        </div>
+        <div class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+      </div>
+    </article><article class="pc" style="flex:1;">
+      <div style="position:relative; margin-bottom:14px;">
+        <div class="fa tomato" style="width:100%; aspect-ratio: 1.05/1; border-radius:14px;"></div>
+        <span class="bdg" style="position:absolute; top:10px; left:10px; background: var(--ink-1); color:white;">Top</span>
+        <div class="heart"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px; font-size:11.5px; color: var(--ink-3);">
+        <span>Forno 612</span><span style="width:3px; height:3px; border-radius:999px; background: var(--ink-4);"></span>
+        <span class="num">22 min</span>
+      </div>
+      <h3 style="margin:0; font-size:15px; font-weight:600; letter-spacing:-0.01em; line-height:1.2;">Pizza Burrata</h3>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:10px;">
+        <div>
+          <span class="price"><span>$</span>16.90</span>
+          <div style="font-size:11px; color: var(--ink-3); margin-top:2px;">
+            <span class="star"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.1 6.6.6-5 4.7 1.5 6.5L12 16.8 5.9 19.9l1.5-6.5-5-4.7 6.6-.6L12 2z"/></svg><span style="color: var(--ink-1); font-weight:600; font-size:11.5px;" class="num">4.8</span></span>
+          </div>
+        </div>
+        <div class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+      </div>
+    </article><article class="pc" style="flex:1;">
+      <div style="position:relative; margin-bottom:14px;">
+        <div class="fa matcha" style="width:100%; aspect-ratio: 1.05/1; border-radius:14px;"></div>
+        
+        <div class="heart"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px; font-size:11.5px; color: var(--ink-3);">
+        <span>Casa Matcha</span><span style="width:3px; height:3px; border-radius:999px; background: var(--ink-4);"></span>
+        <span class="num">9 min</span>
+      </div>
+      <h3 style="margin:0; font-size:15px; font-weight:600; letter-spacing:-0.01em; line-height:1.2;">Matcha Latte</h3>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:10px;">
+        <div>
+          <span class="price"><span>$</span>6.20</span>
+          <div style="font-size:11px; color: var(--ink-3); margin-top:2px;">
+            <span class="star"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.1 6.6.6-5 4.7 1.5 6.5L12 16.8 5.9 19.9l1.5-6.5-5-4.7 6.6-.6L12 2z"/></svg><span style="color: var(--ink-1); font-weight:600; font-size:11.5px;" class="num">4.7</span></span>
+          </div>
+        </div>
+        <div class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+      </div>
+    </article>
+</div>
+</body></html>

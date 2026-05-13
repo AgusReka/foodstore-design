@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Mesa · Mobile UI Kit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div id="root" data-screen-label="Mesa Mobile UI Kit"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="ios-frame.jsx"></script>
+  <script type="text/babel" src="components.jsx"></script>
+  <script type="text/babel" src="screens.jsx"></script>
+  <script type="text/babel" src="profile.jsx"></script>
+
+  <script type="text/babel">
+    const { DesignCanvas, DCSection, DCArtboard, IOSDevice } = window;
+
+    const FRAME_W = 390;
+    const FRAME_H = 844;
+
+    /* iOS frame with a Mesa screen plugged in.
+       The IOSDevice starter renders its own status bar + home indicator
+       and gives us a scrollable content area. */
+    const Frame = ({ children }) => (
+      <IOSDevice width={FRAME_W} height={FRAME_H} dark={false}>
+        {children}
+      </IOSDevice>
+    );
+
+    const ART_W = FRAME_W + 40;   // room around the iOS bezel
+    const ART_H = FRAME_H + 60;
+
+    function App() {
+      return (
+        <DesignCanvas>
+          <DCSection id="flow" title="Mesa · Mobile" subtitle="Mismo lenguaje visual, reinterpretado para 390 × 844.">
+            <DCArtboard id="home"     label="01 · Home"            width={ART_W} height={ART_H}><Frame><MMHome/></Frame></DCArtboard>
+            <DCArtboard id="menu"     label="02 · Menú · Bowls"    width={ART_W} height={ART_H}><Frame><MMMenu/></Frame></DCArtboard>
+            <DCArtboard id="detail"   label="03 · Detalle"          width={ART_W} height={ART_H}><Frame><MMDetail/></Frame></DCArtboard>
+            <DCArtboard id="cart"     label="04 · Carrito"          width={ART_W} height={ART_H}><Frame><MMCart/></Frame></DCArtboard>
+            <DCArtboard id="checkout" label="05 · Checkout"         width={ART_W} height={ART_H}><Frame><MMCheckout/></Frame></DCArtboard>
+            <DCArtboard id="tracker"  label="06 · En camino"        width={ART_W} height={ART_H}><Frame><MMTracker/></Frame></DCArtboard>
+            <DCArtboard id="profile"  label="07 · Mi cuenta"        width={ART_W} height={ART_H}><Frame><MMProfile/></Frame></DCArtboard>
+            <DCArtboard id="addresses" label="08 · Direcciones"      width={ART_W} height={ART_H}><Frame><MMAddresses/></Frame></DCArtboard>
+            <DCArtboard id="orders"   label="09 · Mis pedidos"      width={ART_W} height={ART_H}><Frame><MMOrders/></Frame></DCArtboard>
+          </DCSection>
+        </DesignCanvas>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App/>);
+  </script>
+</body>
+</html>

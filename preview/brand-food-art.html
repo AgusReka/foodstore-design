@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--bg); font-family: var(--ff-body); color: var(--ink-1); -webkit-font-smoothing: antialiased; }
+  .row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .col { display:flex; flex-direction:column; gap:8px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .hairline { height:1px; background: var(--line); }
+</style><style>
+
+.fa { position:relative; overflow:hidden; border-radius:18px; }
+.fa::before { content:""; position:absolute; inset:0; background: radial-gradient(70% 60% at 50% 45%, var(--a1,#FFB266), transparent 65%), radial-gradient(45% 45% at 65% 60%, var(--a2,#FF7A00), transparent 70%), radial-gradient(30% 30% at 40% 35%, var(--a3,#FFD89E), transparent 80%), linear-gradient(135deg, #FFF3E2, #FFE6CC); }
+.fa::after { content:""; position:absolute; inset:0; background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(255,255,255,0.04) 6px 7px); mix-blend-mode: overlay; }
+.fa.citrus { --a1:#FFD24A; --a2:#E68A00; --a3:#FFE99A; }
+.fa.berry { --a1:#FF6B8A; --a2:#C8285B; --a3:#FFAAC2; }
+.fa.green { --a1:#B6E08A; --a2:#5E8A3A; --a3:#DCEEC5; }
+.fa.cream { --a1:#FFE3B0; --a2:#E8A547; --a3:#FFF1D6; }
+.fa.choco { --a1:#B17A57; --a2:#5A3520; --a3:#D8AE8C; }
+.fa.tomato { --a1:#FF8A6B; --a2:#D8341E; --a3:#FFC1AE; }
+.fa.matcha { --a1:#CFE08E; --a2:#7BA436; --a3:#E5F0BD; }
+.fa.purple { --a1:#C9A6F0; --a2:#6B3FA8; --a3:#E5D1F7; }
+
+.lab { position:absolute; bottom:6px; left:8px; font-family: var(--ff-mono); font-size:9px; letter-spacing:0.06em; text-transform:uppercase; color: rgba(45,24,4,0.55); }
+</style></head><body>
+<div class="row" style="gap:10px;">
+  <div class="fa citrus" style="flex:1; aspect-ratio:1; min-width:0;"><span class="lab">citrus</span></div><div class="fa tomato" style="flex:1; aspect-ratio:1; min-width:0;"><span class="lab">tomato</span></div><div class="fa berry" style="flex:1; aspect-ratio:1; min-width:0;"><span class="lab">berry</span></div><div class="fa green" style="flex:1; aspect-ratio:1; min-width:0;"><span class="lab">green</span></div><div class="fa matcha" style="flex:1; aspect-ratio:1; min-width:0;"><span class="lab">matcha</span></div><div class="fa choco" style="flex:1; aspect-ratio:1; min-width:0;"><span class="lab">choco</span></div><div class="fa cream" style="flex:1; aspect-ratio:1; min-width:0;"><span class="lab">cream</span></div><div class="fa purple" style="flex:1; aspect-ratio:1; min-width:0;"><span class="lab">purple</span></div>
+</div>
+<div class="t-caption" style="margin-top:14px;">Procedural food art — radial gradient swirls per cuisine. Use until real photography is dropped in.</div>
+</body></html>

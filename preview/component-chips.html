@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--bg); font-family: var(--ff-body); color: var(--ink-1); -webkit-font-smoothing: antialiased; }
+  .row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .col { display:flex; flex-direction:column; gap:8px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .hairline { height:1px; background: var(--line); }
+</style><style>
+.chip { display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 14px; background: var(--surface); border-radius:999px; font-size:13px; font-weight:500; color: var(--ink-2); }
+.chip svg { color: var(--ink-2); }
+.chip-on { background: var(--brand-soft); color: var(--brand-ink); }
+</style></head><body>
+<div class="row" style="gap:8px;">
+  <span class="chip chip-on"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20c0-10 6-16 16-16 0 10-6 16-16 16z"/><path d="M4 20 14 10"/></svg> Sin gluten</span>
+  <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-3 7-7 0-2.5-1.5-4-3-6-1.5-2-1-4-1-4S9 7 8 11c-1 0-2-1-2-3 0 0-3 3-3 7 0 4 3 7 9 7z"/></svg> Picante</span>
+  <span class="chip">+ Aguacate $1.5</span>
+  <span class="chip">Sin cebolla</span>
+  <span class="chip">Doble proteína</span>
+</div>
+<div class="t-caption" style="margin-top:14px;">Chips toggle to brand-soft fill when active. Used for filters, modifiers, dietary preferences.</div>
+</body></html>

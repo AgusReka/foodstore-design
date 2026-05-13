@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--bg); font-family: var(--ff-body); color: var(--ink-1); -webkit-font-smoothing: antialiased; }
+  .row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .col { display:flex; flex-direction:column; gap:8px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .hairline { height:1px; background: var(--line); }
+</style><style>
+.counter { display:inline-flex; align-items:center; background: var(--surface); border-radius:999px; height:40px; padding:4px; }
+.counter button { width:32px; height:32px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; background:transparent; border:none; color: var(--ink-1); cursor:pointer; }
+.counter button:hover { background: rgba(255,255,255,0.7); }
+.counter .val { min-width:24px; text-align:center; font-weight:600; font-size:15px; font-variant-numeric: tabular-nums; padding:0 4px; }
+.counter.dim button:first-child { color: var(--ink-4); }
+</style></head><body>
+<div class="row" style="gap:18px; align-items:center;">
+  <div class="counter dim">
+    <button><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+    <span class="val">1</span>
+    <button><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+  <div class="counter">
+    <button><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+    <span class="val">3</span>
+    <button><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+  <div class="counter">
+    <button><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+    <span class="val">12</span>
+    <button><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+  <div class="t-caption">Pill counter, tabular numeric, min-disabled dims left arrow.</div>
+</div>
+</body></html>

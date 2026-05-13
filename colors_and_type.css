@@ -1,0 +1,200 @@
+/* ============================================================
+   MESA — Design Tokens (Color + Type)
+   Source-of-truth for color and typography variables.
+   Imported by every preview card and any future surface.
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  /* ----- Surfaces ----- */
+  --bg:           #FAF8F4;   /* page background, warm off-white */
+  --bg-elevated:  #FFFFFF;   /* cards, modals, sticky surfaces */
+  --surface:      #F4F1EC;   /* subtle fill / chip background */
+  --surface-warm: #F7F2EA;   /* warmer fill (footers, callouts) */
+
+  /* ----- Ink (text) ----- */
+  --ink-1: #15110C;          /* primary text */
+  --ink-2: #4A4339;          /* secondary text */
+  --ink-3: #8A8275;          /* tertiary, captions */
+  --ink-4: #C4BDB1;          /* disabled / faint */
+
+  /* ----- Hairlines ----- */
+  --line:         rgba(20, 16, 12, 0.08);
+  --line-strong:  rgba(20, 16, 12, 0.14);
+
+  /* ----- Brand (Mesa orange) ----- */
+  --brand:        #FF7A00;
+  --brand-hover:  #FF8A1F;
+  --brand-press:  #E66B00;
+  --brand-soft:   #FFE9D5;
+  --brand-ink:    #2D1804;
+
+  /* ----- Accents ----- */
+  --warm-yellow:  #FFC93A;   /* highlight, ratings */
+  --warm-red:     #E63946;   /* spicy / hot CTA */
+  --leaf:         #5E8A3A;   /* vegan / eco / success */
+
+  /* ----- Semantic ----- */
+  --success: #5E8A3A;
+  --warning: #FFC93A;
+  --danger:  #E63946;
+  --info:    #2A6FDB;
+
+  /* ----- Radii ----- */
+  --r-xs:   8px;
+  --r-sm:  12px;
+  --r-md:  18px;
+  --r-lg:  24px;
+  --r-xl:  32px;
+  --r-2xl: 44px;
+  --r-pill: 999px;
+
+  /* ----- Spacing scale (4px grid) ----- */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+
+  /* ----- Shadows (layered, warm-tinted) ----- */
+  --shadow-xs: 0 1px 2px rgba(20,16,12,0.04);
+  --shadow-sm: 0 2px 8px rgba(20,16,12,0.05), 0 1px 2px rgba(20,16,12,0.04);
+  --shadow-md: 0 8px 28px rgba(20,16,12,0.06), 0 2px 6px rgba(20,16,12,0.04);
+  --shadow-lg: 0 20px 60px rgba(20,16,12,0.08), 0 4px 12px rgba(20,16,12,0.04);
+  --shadow-float: 0 24px 70px -10px rgba(20,16,12,0.18), 0 8px 18px -6px rgba(20,16,12,0.08);
+  --shadow-brand: 0 12px 36px rgba(255,122,0,0.28);
+
+  /* ----- Typography — families ----- */
+  --ff-display: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --ff-body:    "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --ff-mono:    "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+
+  /* ----- Typography — semantic ----- */
+  --fs-display: clamp(48px, 6.4vw, 92px);
+  --fs-h1:      clamp(40px, 5.4vw, 64px);
+  --fs-h2:      clamp(28px, 3.4vw, 44px);
+  --fs-h3:      24px;
+  --fs-h4:      19px;
+  --fs-body:    16px;
+  --fs-body-sm: 14px;
+  --fs-caption: 12.5px;
+  --fs-mono:    11px;
+
+  --lh-display: 0.96;
+  --lh-tight:   1.15;
+  --lh-body:    1.55;
+
+  --tracking-display: -0.035em;
+  --tracking-tight:   -0.01em;
+  --tracking-mono:    0.08em;
+
+  /* ----- Motion ----- */
+  --ease-out:    cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --d-fast: 180ms;
+  --d-med:  320ms;
+  --d-slow: 520ms;
+}
+
+/* ============================================================
+   Semantic type classes — use directly on elements
+   ============================================================ */
+
+.t-display {
+  font-family: var(--ff-display);
+  font-weight: 600;
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tracking-display);
+  color: var(--ink-1);
+  text-wrap: balance;
+}
+
+.t-h1 {
+  font-family: var(--ff-display);
+  font-weight: 600;
+  font-size: var(--fs-h1);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--ink-1);
+}
+
+.t-h2 {
+  font-family: var(--ff-display);
+  font-weight: 600;
+  font-size: var(--fs-h2);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink-1);
+}
+
+.t-h3 {
+  font-family: var(--ff-display);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--ink-1);
+}
+
+.t-h4 {
+  font-family: var(--ff-display);
+  font-weight: 600;
+  font-size: var(--fs-h4);
+  line-height: 1.24;
+  letter-spacing: -0.012em;
+  color: var(--ink-1);
+}
+
+.t-body {
+  font-family: var(--ff-body);
+  font-weight: 400;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-2);
+}
+
+.t-body-sm {
+  font-family: var(--ff-body);
+  font-weight: 400;
+  font-size: var(--fs-body-sm);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.t-caption {
+  font-family: var(--ff-body);
+  font-weight: 500;
+  font-size: var(--fs-caption);
+  line-height: 1.35;
+  color: var(--ink-3);
+  letter-spacing: -0.005em;
+}
+
+.t-eyebrow {
+  font-family: var(--ff-mono);
+  font-weight: 500;
+  font-size: var(--fs-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.t-mono {
+  font-family: var(--ff-mono);
+  font-weight: 500;
+  font-size: var(--fs-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--ink-3);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}

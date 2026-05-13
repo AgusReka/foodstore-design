@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background: var(--bg); font-family: var(--ff-body); color: var(--ink-1); -webkit-font-smoothing: antialiased; }
+  .row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .col { display:flex; flex-direction:column; gap:8px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .hairline { height:1px; background: var(--line); }
+</style><style>
+.searchpill { display:inline-flex; align-items:center; gap:10px; height:44px; padding:0 16px 0 14px; background: rgba(20,16,12,0.05); border-radius:999px; color: var(--ink-3); font-size:13.5px; min-width:380px; border:none; cursor:pointer; }
+.searchpill .kbd { font-family: var(--ff-mono); font-size:10px; padding:3px 7px; background: rgba(255,255,255,0.7); border-radius:5px; color: var(--ink-3); letter-spacing:0.04em; }
+</style></head><body>
+<button class="searchpill">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  Buscar comida, chefs, categorías…
+  <span style="flex:1;"></span>
+  <span class="kbd">⌘K</span>
+</button>
+<div class="t-caption" style="margin-top:14px;">Lives inside the floating glass nav. Opens a full command palette modal — see ui_kits/mesa/navbar.jsx → SearchPalette.</div>
+</body></html>
